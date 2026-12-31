@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>網路對時時鐘</title>
+<meta name="claude:search" content="自動網路對時的台灣時間時鐘。開啟後會向時間來源多次取樣、校正網路延遲，以大字顯示時分秒，並列出最大誤差、裝置時間快慢與時間來源，每 5 分鐘自動重新對時。白色鐘面、黑色數字，下方有一把長度 1 秒的刻度尺和紅色秒針。Network time sync clock, internet clock, accurate time.">
+<style>
+@font-face{font-family:Dial;font-weight:600;src:url(data:font/woff2;base64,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) format("woff2")}
+:root{color-scheme:light;--face:#fff;--ink:#111;--dim:#5a5a5a;--slab:#111;--red:#d8141c;--g:max(5vw,16px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--face:#141414;--ink:#f4f4f2;--dim:#a9a9a9;--slab:#272727;--red:#ff5348}}
+:root[data-theme=dark]{color-scheme:dark;--face:#141414;--ink:#f4f4f2;--dim:#a9a9a9;--slab:#272727;--red:#ff5348}
+*{box-sizing:border-box;min-width:0}
+html{height:100%;-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100%;background:var(--slab);color:var(--ink);font:16px/1.6 -apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.dial{background:var(--face);padding-top:20px}
+.dial header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 16px;padding:0 var(--g)}
+h1{margin:0;font-size:18px;font-weight:600}
+h1 span,#date,.key{color:var(--dim);font-weight:400}
+#date{margin:0}
+.time{display:flex;justify-content:center;padding:clamp(28px,6vw,64px) 0 clamp(26px,5vw,52px);font:600 min(calc((100vw - 2*var(--g))/3.24),46vh)/.74 Dial,"Arial Narrow",sans-serif}
+.time span{width:.46em;text-align:center}
+.time i{width:.24em;text-align:center;font-style:normal}
+[data-s=wait] .time,[data-s=fail] .time{opacity:.38}
+.key{margin:0 0 8px;padding:0 var(--g);font-size:14px}
+.ruler{position:relative;height:52px;overflow:hidden;background:linear-gradient(90deg,var(--ink) 2px,transparent 2px) 0 100%/10% 30px repeat-x,linear-gradient(90deg,var(--dim) 1px,transparent 1px) 0 100%/2% 14px repeat-x}
+.ruler b,.ruler i{position:absolute;top:0;bottom:0;left:0;background:var(--red)}
+.ruler b{width:3px;margin-left:-1.5px}
+.ruler i{opacity:.26}
+</style>
+<main>
+<section class="dial" id="dial" data-s="wait">
+  <header><h1>台灣時間 <span>UTC+8</span></h1><p id="date"></p></header>
+  <div class="time" id="time" role="img" aria-label="時鐘"><span></span><span></span><i>:</i><span></span><span></span><i>:</i><span></span><span></span></div>
+  <p class="key">尺長 1 秒，紅色寬度是誤差範圍</p>
+  <div class="ruler" id="ruler" aria-hidden="true"><i id="band"></i><b id="hand"></b></div>
+</section>
+<style>
+.slab{color:#fff;padding:22px var(--g) 48px}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px}
+#state{margin:0;font-size:18px;font-weight:600;line-height:1.4}
+[data-s=fail]+style+.slab #state{color:#ffa39c}
+#hint{margin:14px 0 0;max-width:44em}
+button{flex:none;min-height:44px;padding:0 18px;border:0;border-radius:4px;background:#fff;color:#111;font:inherit;font-weight:600;cursor:pointer}
+button:disabled{background:#8d8d8d;cursor:default}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+dl,dd{margin:0}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;padding:22px 0 20px}
+dt{color:#c4c4c4}
+.figs dd{display:flex;align-items:baseline;gap:6px;min-height:60px;font-weight:600}
+.figs b{font:600 clamp(48px,9vw,76px)/1.15 Dial,"Arial Narrow",sans-serif}
+.figs strong{font-size:28px}
+.rows{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));column-gap:40px}
+.rows div{display:flex;justify-content:space-between;gap:20px;padding:10px 0;border-top:1px solid #ffffff38}
+.rows div[hidden]{display:none}
+.rows dt{flex:none}
+.rows dd{text-align:right;font-variant-numeric:tabular-nums}
+h2{margin:34px 0 8px;font-size:18px}
+ul{margin:0;padding-left:1.2em;columns:2 320px;column-gap:40px}
+li{margin-bottom:8px;break-inside:avoid}
+</style>
+<section class="slab">
+  <div class="bar"><p id="state" role="status">對時中，先顯示裝置時間</p><button id="again" type="button">重新對時</button></div>
+  <p id="hint" hidden></p>
+  <dl class="figs">
+    <div><dt>最大誤差</dt><dd id="err"><strong>計算中</strong></dd></div>
+    <div><dt>你的裝置時間</dt><dd id="dev"><strong>計算中</strong></dd></div>
+  </dl>
+  <dl class="rows">
+    <div><dt>時間來源</dt><dd id="src">尚未連上</dd></div>
+    <div><dt>最短來回延遲</dt><dd id="rtt">尚無資料</dd></div>
+    <div id="crossRow" hidden><dt>與第二來源相差</dt><dd id="cross"></dd></div>
+    <div><dt>上次對時</dt><dd id="last">尚未完成</dd></div>
+    <div><dt>下次對時</dt><dd id="next">進行中</dd></div>
+  </dl>
+  <h2>這個誤差怎麼看</h2>
+  <ul>
+    <li>最大誤差由伺服器回報的時間和來回延遲推算，是上限，實際誤差通常更小。</li>
+    <li>來源只標到秒時，無法驗證它有沒有落後，所以一律標示約 1 秒。</li>
+    <li>前提是時間來源本身正確。這不是國家標準時間的官方服務。</li>
+    <li>沒有計入螢幕更新的延遲，約 1/60 秒。</li>
+    <li>每 5 分鐘自動重新對時，切回這個頁面或網路恢復時也會。</li>
+  </ul>
+  <noscript>需要開啟 JavaScript 才能對時。</noscript>
+</section>
+</main>
+<script>
+{
+/* core:start 對時核心，不碰畫面 */
+const now = () => performance.now();   // 不受系統時間調整影響的計時器
+const wait = ms => new Promise(r => setTimeout(r, Math.max(0, ms)));
+
+// 時間來源。前兩個提供毫秒；兩個都連不上時，改讀本頁主機回應裡的 Date 標頭（只到秒）
+const SOURCES = [
+  {name: 'Akamai 時間服務', url: 'https://time.akamai.com/?iso&ms', pick: t => t},
+  {name: 'Cloudflare', url: 'https://www.cloudflare.com/cdn-cgi/trace', pick: t => /^ts=(.+)$/m.exec(t)[1]},
+];
+const OWN = {name: '本頁主機（只標到秒）', url: 'ping.json', own: true}; // 沒有這個檔案也行，404 回應一樣帶 Date
+const LAG = 1000;   // 只標到秒的來源可能用快取的時間字串，最多落後約 1 秒，這段誤差測不出來，只能算進上限
+
+// 時間字串 → {at: 毫秒, res: 解析度}。接受 Unix 秒、Unix 毫秒、ISO、HTTP Date
+function parse(text) {
+  const s = String(text).trim();
+  if (/^\d+(\.\d+)?$/.test(s)) return +s > 1e11 ? {at: +s, res: 1} : {at: s * 1000, res: s.includes('.') ? 1 : 1000};
+  const at = Date.parse(s);
+  if (Number.isNaN(at)) throw new Error('看不懂時間來源的回應');
+  return {at, res: /:\d\d\.\d/.test(s) ? 1 : 1000};
+}
+
+// 問一次時間。伺服器是在送出 (t0) 和收到 (t1) 之間報時的，
+// 所以「伺服器時間 − 本機計時器」一定落在 lo 和 hi 之間
+async function probe(src) {
+  const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 5000);
+  try {
+    const t0 = now();
+    const r = await fetch(src.url, {cache: 'no-store', credentials: src.own ? 'same-origin' : 'omit', signal: stop.signal});
+    const text = src.own ? r.headers.get('date') : src.pick(await r.text());
+    const t1 = now(), {at, res} = parse(text);
+    if (src.own) r.text().catch(() => {});   // 讀完內容，讓連線可以重複使用
+    return {lo: at - t1, hi: at + res - t0, rtt: t1 - t0, res};
+  } finally { clearTimeout(timer); }
+}
+
+// 找出最多樣本同意的範圍（Marzullo 演算法），偶發的離群值不影響結果
+function overlap(list) {
+  const edge = list.flatMap(s => [[s.lo, 1], [s.hi, -1]]).sort((a, b) => a[0] - b[0] || b[1] - a[1]);
+  let n = 0, top = 0, lo, hi;
+  edge.forEach(([x, d], i) => { n += d; if (n > top) { top = n; lo = x; hi = edge[i + 1][0]; } });
+  return {lo, hi, top};
+}
+
+async function measure(src, show = () => {}) {
+  const list = [];
+  const sum = () => {
+    const o = overlap(list), rtt = Math.min(...list.map(s => s.rtt)), rough = list[0].res > 1;
+    return {...o, src, rtt, rough, n: list.length, offset: (o.lo + o.hi) / 2, err: Math.max((o.hi - o.lo) / 2, rtt / 2) + (rough ? LAG : 0)};
+  };
+  const ask = async () => {
+    try { list.push(await probe(src)); } catch (e) { if (!list.length) throw e; return; }
+    show(sum());
+  };
+  await ask();                       // 第一次含建立連線，比較慢
+  await ask();
+  if (!sum().rough) for (let i = 0; i < 6; i++) await ask();
+  else for (const k of [7, 5, 5]) {
+    // 來源只到秒：把請求排在可能跨秒的時間點送達，逐輪縮小範圍
+    const {lo, hi, rtt} = sum();
+    await Promise.all(Array.from({length: k}, async (_, i) => {
+      const guess = lo + (hi - lo) * (i + 1) / (k + 1) + rtt / 2;
+      await wait(Math.ceil((now() + 5 + guess) / 1000) * 1000 - guess - now());
+      await ask();
+    }));
+  }
+  const r = sum();
+  if (r.top < r.n * .7) throw new Error('伺服器回報的時間前後不一致');
+  return r;
+}
+/* core:end */
+
+const $ = id => document.getElementById(id);
+const TZ = 8 * 36e5;                   // 台灣 UTC+8，沒有夏令時間
+const RESYNC = 5 * 60e3, RETRY = 15e3; // 每 5 分鐘對時一次；失敗後 15 秒重試
+const DRIFT = 50e-6;                   // 裝置計時飄移的估計上限，每分鐘約 3 毫秒
+const still = matchMedia('(prefers-reduced-motion:reduce)');
+const pad = n => String(n).padStart(2, '0');
+let clock = null, busy = false, failed = false, direct = true, next = 0, tried = 0, wall = Date.now() - now();
+
+async function sync(force) {
+  if (busy) return;
+  busy = true; tried = Date.now(); wall = tried - now();
+  if (force) direct = true;
+  const first = !clock;
+  const show = r => { if (first && (!clock || r.err < clock.err)) { clock = {...r, at: now(), draft: true}; paint(); } };
+  paint();
+  try {
+    let got = [];
+    if (direct) got = (await Promise.allSettled(SOURCES.map(s => measure(s, show)))).filter(r => r.value).map(r => r.value);
+    if (!got.length && /^http/.test(location.protocol)) { got = [await measure(OWN, show)]; direct = false; }
+    if (!got.length) throw new Error('連不到時間來源');
+    got.sort((a, b) => a.err - b.err);
+    clock = {...got[0], at: now(), cross: got[1] && !got[1].rough ? Math.abs(got[0].offset - got[1].offset) : null};
+    failed = false; next = now() + RESYNC;
+  } catch (e) {
+    if (clock?.draft) clock = null;
+    failed = true; next = now() + RETRY;
+  }
+  busy = false; paint();
+}
+
+// 大鐘和秒尺：每個畫面更新一次
+const cells = $('time').querySelectorAll('span'), ruler = $('ruler'), hand = $('hand'), band = $('band');
+let shown = '', day = '', wide = 0;
+const watch = new ResizeObserver(() => { wide = ruler.clientWidth; });
+watch.observe(ruler);
+const errNow = () => clock.err + (now() - clock.at) * DRIFT;
+const taiwan = t => { const d = new Date(t + TZ); return pad(d.getUTCHours()) + pad(d.getUTCMinutes()) + pad(d.getUTCSeconds()); };
+function frame() {
+  const t = clock ? now() + clock.offset : Date.now(), s = taiwan(t);
+  if (s !== shown) {
+    [...s].forEach((c, i) => { if (c !== shown[i]) cells[i].textContent = c; });
+    if (s.slice(0, 4) !== shown.slice(0, 4)) $('time').setAttribute('aria-label', `${s.slice(0, 2)} 點 ${s.slice(2, 4)} 分`);
+    shown = s;
+    const d = new Date(t + TZ), today = `${d.getUTCFullYear()} 年 ${d.getUTCMonth() + 1} 月 ${d.getUTCDate()} 日 星期${'日一二三四五六'[d.getUTCDay()]}`;
+    if (today !== day) $('date').textContent = day = today;
+  }
+  const x = (still.matches ? .5 : t % 1000 / 1000) * wide, w = clock ? Math.min(1, errNow() / 500) * wide : 0;
+  hand.style.transform = `translateX(${x}px)`;
+  band.style.width = w + 'px';
+  band.style.transform = `translateX(${w < wide ? x - w / 2 : 0}px)`;   // 誤差超過整把尺時固定鋪滿
+  requestAnimationFrame(frame);
+}
+
+// 文字資訊
+const span = ms => ms < 1000 ? [Math.round(ms), '毫秒'] : ms < 6e4 ? [(ms / 1000).toFixed(2), '秒'] : [Math.round(ms / 6e4), '分鐘'];
+const ago = ms => ms < 6e4 ? `${Math.round(ms / 1000)} 秒` : `${Math.round(ms / 6e4)} 分鐘`;
+const left = ms => { const s = Math.max(0, Math.ceil(ms / 1000)); return (s >= 60 ? `${Math.floor(s / 60)} 分 ` : '') + `${s % 60} 秒後`; };
+function paint() {
+  const t = now(), set = (id, s) => { if ($(id).textContent !== s) $(id).textContent = s; };
+  $('dial').dataset.s = clock ? 'ok' : failed && !busy ? 'fail' : 'wait';
+  $('again').disabled = busy;
+  set('state', busy ? !clock ? '對時中，先顯示裝置時間' : clock.draft ? '對時中，誤差逐步縮小' : '重新對時中'
+    : !failed ? '已對時' : clock ? `這次對時失敗，沿用 ${ago(t - clock.at)}前的結果`
+    : navigator.onLine === false ? '裝置離線，目前顯示裝置時間' : '連不到時間來源，目前顯示裝置時間');
+  set('next', busy ? '進行中' : left(next - t));
+  const lost = !clock && failed && navigator.onLine !== false;
+  $('hint').hidden = !(lost || clock?.rough);
+  set('hint', (lost ? '這個環境可能擋住了對外連線。' : '目前的時間來源只標到秒，只能準到約 1 秒。')
+    + '把網頁檔放到一般網站（例如 GitHub Pages），或用電腦瀏覽器直接打開，會自動改用毫秒級來源。');
+  if (!clock) {
+    $('err').innerHTML = $('dev').innerHTML = `<strong>${busy ? '計算中' : '未知'}</strong>`;
+    return;
+  }
+  const e = errNow(), gap = Date.now() - t - clock.offset, off = Math.abs(gap), way = gap > 0 ? '快' : '慢';
+  const [n, unit] = clock.rough && off < 6e4 ? [Math.round(off / 1000), '秒'] : span(off);
+  $('err').innerHTML = clock.rough ? '約<b>1</b>秒' : `<b>±${Math.ceil(e)}</b>毫秒`;
+  $('dev').innerHTML = clock.rough && off < 1000 ? '相差不到<b>1</b>秒' : off <= e ? '<strong>一致</strong>'
+    : `${way}${clock.rough ? '約' : ''}<b>${n}</b>${unit}`;
+  set('src', clock.src.name);
+  set('rtt', `${Math.round(clock.rtt)} 毫秒`);
+  $('crossRow').hidden = clock.cross == null;
+  if (clock.cross != null) set('cross', `${Math.round(clock.cross)} 毫秒`);
+  if (!clock.draft) set('last', taiwan(clock.at + clock.offset).replace(/(..)(..)(..)/, '$1:$2:$3'));
+}
+
+function tick() {
+  if (!busy && !document.hidden) {
+    // 時間差突然改變，代表裝置休眠過或系統時間被調整
+    if (now() >= next || Math.abs(Date.now() - now() - wall) > 300) sync();
+  }
+  paint();
+}
+$('again').addEventListener('click', () => sync(true));
+document.addEventListener('visibilitychange', () => { if (!document.hidden && Math.abs(Date.now() - tried) > 5000) sync(); });
+addEventListener('online', () => sync());
+addEventListener('pageshow', e => { if (e.persisted) sync(); });
+frame();
+sync();
+setInterval(tick, 500);
+}
+</script>
+</body>
+</html>
